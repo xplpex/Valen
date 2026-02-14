@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Diana ❤️ - Feliz Dia dos Namorados</title>
+    <style>
+        :root {
+            --color-bg-primary: #fff0f5;
+            --color-bg-secondary: #ffe4e9;
+            --color-text-primary: #6b2737;
+            --color-accent: #ff1493;
+            --color-accent-light: #ff69b4;
+            --color-white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', 'Times New Roman', serif;
+            background: linear-gradient(135deg, var(--color-bg-primary) 0%, var(--color-bg-secondary) 100%);
+            color: var(--color-text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .hearts-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .floating-heart {
+            position: absolute;
+            font-size: 20px;
+            animation: float 10s infinite ease-in-out;
+            opacity: 0.3;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            50% {
+                opacity: 0.3;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        header {
+            text-align: center;
+            padding: 60px 20px 40px;
+            animation: fadeInDown 1s ease;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            color: var(--color-accent);
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            font-weight: 700;
+        }
+
+        .subtitle {
+            font-size: 1.5rem;
+            color: var(--color-text-primary);
+            font-style: italic;
+            margin-bottom: 20px;
+        }
+
+        .date {
+            font-size: 1.2rem;
+            color: var(--color-accent-light);
+            font-weight: 600;
+        }
+
+        .love-letter {
+            background: var(--color-white);
+            border-radius: 20px;
+            padding: 50px;
+            margin: 40px auto;
+            max-width: 900px;
+            box-shadow: 0 10px 40px rgba(255, 20, 147, 0.2);
+            animation: fadeIn 1.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        .love-letter p {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            text-align: justify;
+            line-height: 1.8;
+        }
+
+        .signature {
+            text-align: right;
+            font-size: 1.4rem;
+            font-style: italic;
+            margin-top: 30px;
+            color: var(--color-accent);
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin: 60px 0;
+        }
+
+        .photo-card {
+            background: var(--color-white);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(255, 20, 147, 0.15);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            animation: scaleIn 0.6s ease;
+        }
+
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .photo-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(255, 20, 147, 0.3);
+        }
+
+        .photo-card img {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .photo-caption {
+            padding: 20px;
+            text-align: center;
+            font-size: 1rem;
+            color: var(--color-text-primary);
+            font-style: italic;
+        }
+
+        .reasons-section {
+            background: var(--color-white);
+            border-radius: 20px;
+            padding: 50px;
+            margin: 40px auto;
+            max-width: 900px;
+            box-shadow: 0 10px 40px rgba(255, 20, 147, 0.2);
+        }
+
+        .reasons-section h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            color: var(--color-accent);
+            margin-bottom: 40px;
+        }
+
+        .reason {
+            background: var(--color-bg-primary);
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 15px;
+            border-left: 5px solid var(--color-accent);
+            animation: slideInLeft 0.8s ease;
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .reason h3 {
+            color: var(--color-accent);
+            margin-bottom: 10px;
+            font-size: 1.3rem;
+        }
+
+        .reason p {
+            font-size: 1.1rem;
+            line-height: 1.7;
+        }
+
+        footer {
+            text-align: center;
+            padding: 60px 20px;
+            font-size: 2rem;
+            color: var(--color-accent);
+            font-weight: 700;
+        }
+
+        .heart-pulse {
+            display: inline-block;
+            animation: pulse 1.5s infinite;
+            font-size: 3rem;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.2);
+            }
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            .subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .love-letter, .reasons-section {
+                padding: 30px;
+            }
+            
+            .gallery {
+                grid-template-columns: 1fr;
+            }
+            
+            .photo-card img {
+                height: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="hearts-background" id="heartsContainer"></div>
+
+    <div class="container">
+        <header>
+            <h1>Para Diana ❤️</h1>
+            <p class="subtitle">Meu amor, minha vida, minha privada entupida</p>
+            <p class="date">14 de Fevereiro de 2026</p>
+        </header>
+
+        <div class="love-letter">
+            <p>Oi, meu amor! 💕</p>
+            
+            <p>Amor não sei nem por onde começar pra te dizer o quanto você é importante pra mim. Desde que você entrou na minha vida, tudo ficou mais leve, mais colorido, mais feliz. Você é aquela pessoa que me faz acordar todo dia com um sorriso no rosto, só de pensar em você.</p>
+            
+            <p>Cada momento ao seu lado é especial demais. Desde as nossas viagens incríveis, passando pelas risadas bobas em casa, até aqueles momentos em que a gente fica só se olhando e tá tudo bem. Você me faz sentir tranquilo .É aquela sensação de "cara, é com essa pessoa que eu quero estar pra sempre".</p>
+            
+            <p>O carinho que eu tenho por você é algo que nem consigo explicar direito. É como um mix de admiração, respeito, amor e aquela vontade constante de te fazer feliz. Ver você sorrindo é literalmente o melhor presente que eu posso ganhar. Sua felicidade é a minha felicidade.</p>
+            
+            <p>Você me apoia nos meus sonhos, me entende nos meus dias difíceis, e comemora comigo cada conquista. Você é minha parceira de verdade, Di. E eu sei que posso contar com você pra qualquer coisa, assim como você sempre pode contar comigo.</p>
+            
+            <p>Esse Valentine é só uma desculpa pra eu te lembrar (de novo) do quanto eu te amo e do quanto você significa pra mim. Mas na real, eu te amo todos os dias, em cada segundo.</p>
+            
+            <p>Obrigado por ser quem você é, por me escolher, por estar ao meu lado. Te amo infinito, Amor! ❤️</p>
+            
+            <p class="signature">Com todo meu amor,<br>Gabriel 💕</p>
+        </div>
+
+        <div class="reasons-section">
+            <h2>Por que eu te amo tanto ❤️</h2>
+            
+            <div class="reason">
+                <h3>💖 Seu sorriso</h3>
+                <p>Cara, seu sorriso é capaz de clarear até o dia mais nublado. Quando você sorri, o mundo fica melhor. É aquela energia boa que contagia tudo e todos ao redor.</p>
+            </div>
+            
+            <div class="reason">
+                <h3>🌟 Sua luz</h3>
+                <p>Você ilumina minha vida de um jeito único. Sua energia positiva, sua forma de ver o mundo, tudo em você me inspira a ser uma pessoa melhor a cada dia.</p>
+            </div>
+            
+            <div class="reason">
+                <h3>💪 Sua força</h3>
+                <p>Admiro demais sua determinação e coragem. Você enfrenta tudo com uma garra impressionante, e isso me motiva pra caramba. Você é minha inspiração, Di!</p>
+            </div>
+            
+            <div class="reason">
+                <h3>🤗 Seu carinho</h3>
+                <p>A forma como você cuida de mim, se preocupa comigo, me faz sentir o cara mais sortudo do mundo. Cada abraço seu é aconchego puro, cada "te amo" é sincero demais.</p>
+            </div>
+            
+            <div class="reason">
+                <h3>🎯 Nossa conexão</h3>
+                <p>A gente se entende só de olhar. É aquela sintonia perfeita que não precisa de palavras. Você me completa de um jeito que eu nem sabia que era possível.</p>
+            </div>
+            
+            <div class="reason">
+                <h3>✨ Você ser você</h3>
+                <p>No final das contas, eu te amo simplesmente por você ser quem você é. Genuína, incrível, especial. Você é única, Di, e eu sou muito grato por ter você na minha vida.</p>
+            </div>
+        </div>
+
+        <h2 style="text-align: center; font-size: 2.5rem; color: var(--color-accent); margin: 60px 0 40px;">Nossos Momentos 📸</h2>
+        
+        <div class="gallery">
+            <div class="photo-card">
+                <img src="https://agi-prod-file-upload-public-main-use1.s3.amazonaws.com/198fad4f-19b4-4b76-987b-e28754ad175e" alt="Gabriel e Diana">
+                <div class="photo-caption">Aquele momento especial que a gente capturou pos briga kkkk 💕</div>
+            </div>
+            
+            <div class="photo-card">
+                <img src="https://agi-prod-file-upload-public-main-use1.s3.amazonaws.com/d697b61c-548d-4c09-ad1d-f73725b0d50c" alt="Diana com pelúcia">
+                <div class="photo-caption"> Nos sempre juntinhos (Vc de vestido novo) ❤️</div>
+            </div>
+            
+            <div class="photo-card">
+                <img src="https://agi-prod-file-upload-public-main-use1.s3.amazonaws.com/ee748ab8-2e9f-4396-a085-906a570fe82e" alt="Praia">
+                <div class="photo-caption">Nossas caretas peculiares 🏖️</div>
+            </div>
+            
+            <div class="photo-card">
+                <img src="https://agi-prod-file-upload-public-main-use1.s3.amazonaws.com/45d1cd0d-c0d5-4c3a-919c-2c1cf95ec739" alt="Selfie divertida">
+                <div class="photo-caption">Casal mais lindo e feliz! 😘</div>
+            </div>
+            
+            <div class="photo-card">
+                <img src="https://agi-prod-file-upload-public-main-use1.s3.amazonaws.com/c69df17d-60a9-40a4-97a7-dac270c76459" alt="Disney">
+                <div class="photo-caption">Realizando sonhos juntos na Disney ✨</div>
+            </div>
+            
+            <div class="photo-card">
+                <img src="https://agi-prod-file-upload-public-main-use1.s3.amazonaws.com/0ad66daa-6f34-4092-9c76-09045d3f3d8a" alt="Elevador espelhado">
+                <div class="photo-caption">Nosso jeitinho 😎</div>
+            </div>
+            
+            <div class="photo-card">
+                <img src="https://agi-prod-file-upload-public-main-use1.s3.amazonaws.com/a35fab97-6b58-40c8-9cfd-942e77bd61c4" alt="Selfie no elevador">
+                <div class="photo-caption">A gente sempre se diverte junto 💑</div>
+            </div>
+            
+            <div class="photo-card">
+                <img src="https://agi-prod-file-upload-public-main-use1.s3.amazonaws.com/ea2f2647-3380-4ed1-9a4f-d97bb9381156" alt="Super Nintendo World">
+                <div class="photo-caption">Aventuras inesquecíveis! 🎮</div>
+            </div>
+            
+            <div class="photo-card">
+                <img src="https://agi-prod-file-upload-public-main-use1.s3.amazonaws.com/c6c6010d-7184-4a05-9928-4f5cacfb9114" alt="Elevador chique">
+                <div class="photo-caption">Fazendo memórias em todo lugar que a gente vai ❤️</div>
+            </div>
+        </div>
+
+        <footer>
+            <span class="heart-pulse">❤️</span>
+            <div>Te amo pra sempre, Amor! . Minhas Dianin</div>
+            <span class="heart-pulse">❤️</span>
+        </footer>
+    </div>
+
+    <script>
+        // Criar corações flutuantes no fundo
+        const heartsContainer = document.getElementById('heartsContainer');
+        const heartSymbols = ['❤️', '💕', '💖', '💗', '💓', '💝'];
+        
+        function createFloatingHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'floating-heart';
+            heart.textContent = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.animationDuration = (Math.random() * 5 + 8) + 's';
+            heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
+            heartsContainer.appendChild(heart);
+            
+            setTimeout(() => {
+                heart.remove();
+            }, 13000);
+        }
+        
+        // Criar corações periodicamente
+        setInterval(createFloatingHeart, 600);
+        
+        // Criar alguns corações iniciais
+        for (let i = 0; i < 10; i++) {
+            setTimeout(createFloatingHeart, i * 300);
+        }
+    </script>
+</body>
+</html>
